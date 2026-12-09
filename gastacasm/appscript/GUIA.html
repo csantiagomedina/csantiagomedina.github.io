@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lector automático · GastaCASM</title>
+<title>Lector automático · Mis Chelitos RD</title>
 <link rel="icon" href="../icon-192.png">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f6f7f9,#0e1116);--card:light-dark(#fff,#161b22);--ink:light-dark(#1b1f24,#e6e9ee);--mut:light-dark(#5b6470,#9aa4b1);--line:light-dark(#e3e6ea,#262d36);--acc:light-dark(#1565c0,#64a6ff);--soft:light-dark(#e3eefb,#1d2e45)}
@@ -29,14 +29,14 @@ a{color:var(--acc)}
 <header><h1>Lector automático</h1><p>Lee las alertas de tu banco cada 10 minutos desde tu propia cuenta de Google, con IA, aunque el teléfono esté apagado. Toma unos 10 minutos una sola vez.</p></header>
 <main>
 <ol>
-<li><b>Abre Apps Script con la cuenta del correo del banco</b>Entra a <a href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com</a> con <b style="display:inline">csantiagomedina@gmail.com</b> (la que recibe las alertas). Se abre un proyecto nuevo. Ponle de nombre <code>GastaCASM lector</code>.</li>
+<li><b>Abre Apps Script con la cuenta del correo del banco</b>Entra a <a href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com</a> con <b style="display:inline">csantiagomedina@gmail.com</b> (la que recibe las alertas). Se abre un proyecto nuevo. Ponle de nombre <code>Mis Chelitos lector</code>.</li>
 <li><b>Pega el código</b>Borra lo que trae <code>Código.gs</code>, pega este código y guarda (ícono de disquete).
 <p><button id="cp">Copiar código</button> <span class="note" id="cpm"></span></p><pre id="code">Cargando…</pre></li>
 <li><b>Clave de Gemini (IA, gratis)</b>Entra a <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> y toca <i>Create API key</i>. Cópiala. En Apps Script ve a <b style="display:inline">Configuración del proyecto</b> (engranaje) → <b style="display:inline">Propiedades del script</b> → <i>Agregar propiedad</i>: nombre <code>GEMINI_KEY</code>, valor la clave. Sin esta clave también funciona, pero con reglas en vez de IA.</li>
-<li><b>Instala</b>Vuelve al editor, arriba elige la función <code>instalar</code> y toca <b style="display:inline">Ejecutar</b>. Google te pide permisos: elige tu cuenta → <i>Configuración avanzada</i> → <i>Ir a GastaCASM lector</i> → <i>Permitir</i>. Es tu propio script; nadie más lo ve. Al terminar, abajo en el registro sale tu <b style="display:inline">TOKEN</b>: cópialo.</li>
+<li><b>Instala</b>Vuelve al editor, arriba elige la función <code>instalar</code> y toca <b style="display:inline">Ejecutar</b>. Google te pide permisos: elige tu cuenta → <i>Configuración avanzada</i> → <i>Ir a Mis Chelitos lector</i> → <i>Permitir</i>. Es tu propio script; nadie más lo ve. Al terminar, abajo en el registro sale tu <b style="display:inline">TOKEN</b>: cópialo.</li>
 <li><b>Publica la app web</b>Arriba a la derecha: <b style="display:inline">Implementar → Nueva implementación</b> → tipo <i>Aplicación web</i>. Ejecutar como: <i>Yo</i>. Quién tiene acceso: <i>Cualquier usuario</i>. Toca <i>Implementar</i> y copia la <b style="display:inline">URL de la aplicación web</b> (termina en <code>/exec</code>). Sin el TOKEN nadie puede leer tus datos.</li>
-<li><b>Conéctalo en GastaCASM</b>En la app: Ajustes → Cuentas → Conecta tu correo → <b style="display:inline">Lector automático</b>. Pega la URL y el TOKEN y toca <i>Guardar y probar</i>.</li>
-<li><b>Opcional: aviso al teléfono por cada consumo</b>Instala la app <a href="https://ntfy.sh" target="_blank" rel="noopener">ntfy</a> y suscríbete a un tema con un nombre difícil, por ejemplo <code>gastacasm-carlos-8x2k</code>. En Apps Script agrega la propiedad <code>NTFY_TOPIC</code> con ese mismo nombre.</li>
+<li><b>Conéctalo en Mis Chelitos RD</b>En la app: Ajustes → Cuentas → Conecta tu correo → <b style="display:inline">Lector automático</b>. Pega la URL y el TOKEN y toca <i>Guardar y probar</i>.</li>
+<li><b>Opcional: aviso al teléfono por cada consumo</b>Instala la app <a href="https://ntfy.sh" target="_blank" rel="noopener">ntfy</a> y suscríbete a un tema con un nombre difícil, por ejemplo <code>chelitos-carlos-8x2k</code>. En Apps Script agrega la propiedad <code>NTFY_TOPIC</code> con ese mismo nombre.</li>
 </ol>
 <h2 style="font-size:20px;margin:24px 0 6px">Propiedades que puedes ajustar</h2>
 <table>
@@ -45,7 +45,7 @@ a{color:var(--acc)}
 <tr><td>QUERY</td><td>Búsqueda de Gmail si quieres limitarla, por ejemplo <code>from:notificaciones@popularenlinea.com</code>.</td></tr>
 <tr><td>NTFY_TOPIC</td><td>Tema de ntfy para el aviso al teléfono.</td></tr>
 </table>
-<p class="note" style="margin-top:16px">Los movimientos quedan también en la hoja <i>GastaCASM · movimientos del correo</i> de tu Google Drive. Para apagarlo, en Apps Script ve a Activadores y borra el de <code>sincronizar</code>.</p>
+<p class="note" style="margin-top:16px">Los movimientos quedan también en la hoja <i>Mis Chelitos RD · movimientos del correo</i> de tu Google Drive. Para apagarlo, en Apps Script ve a Activadores y borra el de <code>sincronizar</code>.</p>
 </main>
 <script>
 {const pre=document.getElementById('code');let code='';

@@ -1,4 +1,4 @@
-// Configuración de GastaCASM.
+// Configuración de Mis Chelitos RD.
 // Pega aquí los dos ID de cliente que creas en Google Cloud y en Azure (ver LEEME.md).
 // Estos ID no son secretos: identifican la app, no dan acceso a nada sin tu permiso.
 window.GASTACASM_CONFIG = {

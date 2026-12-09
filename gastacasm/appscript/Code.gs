@@ -1,9 +1,9 @@
 /**
- * GastaCASM · lector automático de alertas del banco
+ * Mis Chelitos RD · lector automático de alertas del banco
  * Corre en tu propia cuenta de Google (script.google.com).
  * Cada 10 minutos lee las alertas nuevas del banco en tu Gmail, saca comercio,
  * monto, tarjeta y categoría (con Gemini si pones la clave) y las guarda en
- * una hoja de cálculo tuya. GastaCASM las baja con la dirección de la app web.
+ * una hoja de cálculo tuya. Mis Chelitos RD las baja con la dirección de la app web.
  *
  * Pasos: 1) Pega este archivo. 2) Ejecuta "instalar". 3) Implementa como app web.
  * Propiedades del script (opcionales): GEMINI_KEY, GEMINI_MODEL, QUERY, NTFY_TOPIC.
@@ -29,7 +29,7 @@ function instalar() {
   props_().setProperty('DIAS', '30');
   const n = sincronizar();
   Logger.log('Listo. Movimientos encontrados: ' + n);
-  Logger.log('Tu clave para GastaCASM (TOKEN): ' + p.getProperty('TOKEN'));
+  Logger.log('Tu clave para Mis Chelitos RD (TOKEN): ' + p.getProperty('TOKEN'));
   Logger.log('Hoja: ' + hoja_().getParent().getUrl());
 }
 
@@ -38,7 +38,7 @@ function hoja_() {
   let ss = null;
   const id = p.getProperty('SHEET_ID');
   if (id) { try { ss = SpreadsheetApp.openById(id); } catch (e) { ss = null; } }
-  if (!ss) { ss = SpreadsheetApp.create('GastaCASM · movimientos del correo'); p.setProperty('SHEET_ID', ss.getId()); }
+  if (!ss) { ss = SpreadsheetApp.create('Mis Chelitos RD · movimientos del correo'); p.setProperty('SHEET_ID', ss.getId()); }
   let sh = ss.getSheetByName(HOJA);
   if (!sh) { sh = ss.getSheets()[0]; sh.setName(HOJA); sh.clear(); sh.appendRow(COLS); sh.setFrozenRows(1); }
   return sh;
@@ -51,7 +51,7 @@ function sincronizar(dias) {
   if (!lock.tryLock(20000)) return 0;
   try {
     const sh = hoja_();
-    const label = GmailApp.getUserLabelByName('GastaCASM') || GmailApp.createUserLabel('GastaCASM');
+    const label = GmailApp.getUserLabelByName('Mis Chelitos RD') || GmailApp.createUserLabel('Mis Chelitos RD');
     const vistos = new Set(sh.getRange(1, 1, Math.max(1, sh.getLastRow()), 1).getValues().map(r => String(r[0])));
     const d = typeof dias === 'number' ? dias : Number(p.getProperty('DIAS') || 3);
     const q = (p.getProperty('QUERY') || QUERY_DEF) + ' newer_than:' + d + 'd -in:spam -in:trash';
@@ -143,12 +143,12 @@ function avisar_(r) {
     UrlFetchApp.fetch('https://ntfy.sh/' + encodeURIComponent(topic), {
       method: 'post', muteHttpExceptions: true,
       payload: (r.tipo === 'ingreso' ? '+' : '') + (r.moneda === 'USD' ? 'US$' : 'RD$') + Number(r.monto).toLocaleString('en-US', { minimumFractionDigits: 2 }) + ' · ' + (r.comercio || '') + (r.tarjeta ? ' · ••••' + r.tarjeta : ''),
-      headers: { Title: 'GastaCASM · ' + (r.categoria || 'Movimiento'), Tags: r.tipo === 'ingreso' ? 'moneybag' : 'credit_card' }
+      headers: { Title: 'Mis Chelitos RD · ' + (r.categoria || 'Movimiento'), Tags: r.tipo === 'ingreso' ? 'moneybag' : 'credit_card' }
     });
   } catch (e) { }
 }
 
-/** La app web: GastaCASM pide aquí los movimientos nuevos. */
+/** La app web: Mis Chelitos RD pide aquí los movimientos nuevos. */
 function doGet(e) {
   const p = props_();
   const out = o => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
