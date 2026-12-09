@@ -154,7 +154,7 @@ summary.it{list-style:none}summary.it::-webkit-details-marker{display:none}.hlp{
 .nav button.pt svg{width:18px;height:18px;padding:1px;box-shadow:0 0 0 1.5px var(--acc)}
 .hd{border-radius:0 0 32px 32px;padding:30px 48px 76px}
 .hd>*{max-width:1180px;margin-left:auto;margin-right:auto}
-.hd .brand{visibility:hidden}
+.hd .brand{visibility:hidden}.hd.bdef{background-color:#05080f!important;background-image:radial-gradient(55% 140% at 12% -10%,rgba(30,110,220,.55),transparent 70%),radial-gradient(45% 120% at 88% 0%,rgba(13,71,161,.6),transparent 72%),radial-gradient(60% 90% at 50% 120%,rgba(21,101,192,.28),transparent 70%),linear-gradient(180deg,#0b1d3a 0%,#071122 55%,#04070d 100%)!important;background-size:cover!important}
 .wrap{max-width:1180px;margin:-50px auto 0;padding:0 48px}
 .wrap[data-v=home],.wrap[data-v=parati],.wrap[data-v=cta],.wrap[data-v=pres],.wrap[data-v=rec]{display:block;columns:2 460px;column-gap:20px}
 .wrap[data-v=home]>*,.wrap[data-v=parati]>*,.wrap[data-v=cta]>*,.wrap[data-v=pres]>*,.wrap[data-v=rec]>*{break-inside:avoid;margin:0 0 20px;width:100%}
@@ -872,7 +872,7 @@ function onbClick(b,ds){if(ds.oo!=null){onbAns[ONB[onbStep].k]=ds.oo;onbDraw();r
 const VIEWS={home:()=>withVis(home),tx:txView,pres:presView,rec:recView,cta:ctaView,acct:acctView,parati:()=>withVis(paraTi),cfg:cfgView};
 const BANNER0='banner.jpg';let BMODE='';try{BMODE=localStorage.getItem('gastacasm_banner')||''}catch(e){}
 let BANNER=BMODE==='none'?'':(BMODE||BANNER0);let hdTap=null;
-function applyBanner(){if(!hd.querySelector('.camb'))hd.insertAdjacentHTML('beforeend',`<button class="camb" id="camBtn" aria-label="Cambiar banner">${svg('camera')}</button>`);hd.classList.toggle('hasb',!!BANNER);hd.style.backgroundImage=BANNER?`linear-gradient(180deg,rgba(8,30,70,.35),rgba(8,30,70,.78)),url("${BANNER}")`:''}
+function applyBanner(){if(!hd.querySelector('.camb'))hd.insertAdjacentHTML('beforeend',`<button class="camb" id="camBtn" aria-label="Cambiar banner">${svg('camera')}</button>`);hd.classList.toggle('hasb',!!BANNER);hd.classList.toggle('bdef',!BMODE);hd.style.backgroundImage=BANNER?`linear-gradient(180deg,rgba(8,30,70,.35),rgba(8,30,70,.78)),url("${BANNER}")`:''}
 function bannerSheet(){sheetIn.innerHTML=`<div class="row" style="margin-bottom:10px"><h2 style="margin:0">Banner</h2><button class="chip" style="border:0" id="cx">Cerrar</button></div><div class="bnp" style="${BANNER?`background-image:url('${BANNER}')`:''}">${BANNER?'':'<span>Sin banner: fondo azul</span>'}</div>
  <label class="it" style="margin-top:8px"><span class="ii">${svg('camera')}</span><span class="tt">Elegir otra foto</span><span class="ch">›</span><input type="file" id="bnFile" accept="image/*" hidden></label>
  ${BMODE?`<button class="it" id="bnOrig"><span class="ii">${svg('auto')}</span><span class="tt">Usar el banner original</span><span class="ch">›</span></button>`:''}
