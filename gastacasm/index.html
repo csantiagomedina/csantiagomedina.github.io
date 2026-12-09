@@ -152,17 +152,17 @@ summary.it{list-style:none}summary.it::-webkit-details-marker{display:none}.hlp{
 .dash{display:none}
 @media (min-width:1024px){
 .app{max-width:none;margin:0;padding-top:0;padding-bottom:140px;background:var(--bg)}
-.nav{display:flex;align-items:flex-end;gap:6px;width:auto;max-width:none;bottom:18px;padding:8px 10px;border-radius:24px;grid-template-columns:none;z-index:30}
-.nav button{width:62px;height:62px;padding:0;display:grid;place-items:center;border-radius:16px;color:var(--ink);font-size:0;background:color-mix(in srgb,var(--ink) 5%,transparent);transform-origin:50% 100%}
-.nav button svg{width:26px;height:26px;opacity:1}
-.nav button.pt svg{width:26px;height:26px}
+.nav{display:flex;align-items:flex-end;gap:12px;width:auto;max-width:none;bottom:16px;padding:7px 14px;border-radius:24px;grid-template-columns:none;z-index:30}
+.nav button{width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:12px;color:var(--ink);font-size:0;background:color-mix(in srgb,var(--ink) 5%,transparent);transform-origin:50% 100%}
+.nav button svg{width:21px;height:21px;opacity:1}
+.nav button.pt svg{width:21px;height:21px}
 .nav button span{position:absolute;bottom:calc(100% + 14px);left:50%;transform:translateX(-50%);background:color-mix(in srgb,var(--card) 92%,#000);color:var(--ink);border:1px solid var(--line);font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
 .nav button:hover span{opacity:1}
-.nav button:hover{transform:translateY(-10px) scale(1.28);background:color-mix(in srgb,var(--acc) 18%,transparent)}
-.nav button:has(+ button:hover),.nav button:hover + button{transform:translateY(-4px) scale(1.12)}
+.nav button:hover{transform:translateY(-6px) scale(1.18);background:color-mix(in srgb,var(--acc) 18%,transparent)}
+.nav button:has(+ button:hover),.nav button:hover + button{transform:translateY(-2px) scale(1.07)}
 .nav button.on{background:color-mix(in srgb,var(--acc) 22%,transparent);color:var(--acc)}
-.nav button.on::after{content:'';position:absolute;bottom:-6px;left:50%;width:5px;height:5px;border-radius:50%;background:var(--ink);transform:translateX(-50%)}
-.nav .dsep{display:block;width:1px;align-self:stretch;margin:6px 4px;background:var(--line)}
+.nav button.on::after{content:'';position:absolute;bottom:-5px;left:50%;width:5px;height:5px;border-radius:50%;background:var(--ink);transform:translateX(-50%)}
+.nav .dsep{display:block;width:1px;align-self:stretch;margin:6px 2px;background:var(--line)}
 .nav .dadd{display:grid;background:var(--acc)!important;color:#fff!important}
 .fab{display:none}
 .hd{border-radius:0 0 32px 32px;padding:30px 48px 76px}
@@ -728,7 +728,7 @@ function cfgView(){const c=C(),p=c.perfil;const done=[p.edad,p.sexo,p.ocup.lengt
  <h3 class="sh">Cuentas de acceso</h3><section class="card">${ACCS.map((a,i)=>`<div class="nt"><span style="position:relative;line-height:0">${a.avatar?`<img class="av" style="width:40px;height:40px;object-fit:cover" alt="" referrerpolicy="no-referrer" src="${esc(a.avatar)}">`:`<span class="av" style="width:40px;height:40px">${esc((a.name||a.email||'?')[0].toUpperCase())}</span>`}</span><div><b>${esc(a.name||a.email)}</b><span class="lab">${esc(a.email)} · ${a.prov==='google'?'Google':'Outlook'}</span></div>${a.primary?'<span class="chip">Principal</span>':`<button class="chip" style="border:0;padding:8px 10px;cursor:pointer" data-prim="${i}">Hacer principal</button>`}</div>`).join('')||'<div class="lab">No has entrado con ninguna cuenta.</div>'}
  <div class="two" style="margin-top:10px"><button class="btn ghost" data-login="g">+ Google</button><button class="btn ghost" data-login="ms">+ Outlook</button></div>
  ${ACCS.length?it('id="logout"','person','<span class="badt" style="font-size:15px">Cerrar sesión en todas</span>',''):''}<p class="lab" style="margin:8px 0 0">La cuenta principal es la que sale arriba y la que lee el correo de tu banco.</p></section><h3 class="sh">Ayuda</h3><section class="card"><button class="it" id="reOnb"><span class="ii">${svg('compass')}</span><span class="tt">Ver la bienvenida otra vez</span><span class="ch">›</span></button><details><summary class="it"><span class="ii">${svg('book')}</span><span class="tt">Cómo usar la app</span></summary><ol class="hlp"><li>En Ajustes › Respaldo sube la copia .mmbak de Money Manager (está en tu Drive, carpeta MoneyManager). Trae cuentas, saldos y movimientos.</li><li>Con el botón + registras gastos, ingresos o transferencias.</li><li>Toca una cuenta en Cuentas para ver su diario, mes y año con el saldo de cada movimiento.</li><li>En Presupuesto pones un límite por categoría; Para ti te avisa al acercarte.</li></ol></details><details><summary class="it"><span class="ii">${svg('help')}</span><span class="tt">Preguntas frecuentes</span></summary><div class="hlp"><p><b>¿Dónde se guardan mis datos?</b> Solo en este navegador. No se envían a ningún servidor.</p><p><b>¿Cómo lee mi correo?</b> Con tu permiso de solo lectura, busca únicamente las alertas del banco que elegiste. Al abrir la app o tocar Actualizar trae las nuevas y te las muestra antes de agregarlas.</p><p><b>¿Y si abro la app en otro equipo?</b> Vuelve a subir la copia .mmbak.</p></div></details></section>
- <p class="note">GastaCASM · versión 1.45 · 8 dic 2026 · <a href="privacidad.html">Privacidad</a></p>`;
+ <p class="note">GastaCASM · versión 1.46 · 8 dic 2026 · <a href="privacidad.html">Privacidad</a></p>`;
  const ni=H.indexOf('<p class="note">'),note=H.slice(ni);H=H.slice(0,ni);
  const parts=H.split('<h3 class="sh">'),prof=parts.shift(),SI={'Moneda':['coin','Moneda'],'Ciclo de facturación':['cal','Ciclo'],'Notificaciones':['bell','Notificaciones'],'Apariencia':['pal','Apariencia'],'Cuentas':['cta','Cuentas'],'Categorías y repetición':['tag','Categorías'],'Respaldo':['db','Respaldo'],'Cuentas de acceso':['person','Acceso'],'Ayuda':['help','Ayuda']};
  const secs=[];parts.forEach(x=>{const i=x.indexOf('</h3>'),t=x.slice(0,i),b=x.slice(i+5);if(t==='Inicialización'&&secs.length){secs[secs.length-1].b+='<h3 class="sh">'+x;return}secs.push({t,b})});
