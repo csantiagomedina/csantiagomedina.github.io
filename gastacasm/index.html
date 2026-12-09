@@ -141,6 +141,33 @@ summary.it{list-style:none}summary.it::-webkit-details-marker{display:none}.hlp{
 .tabs.mode{background:var(--card);box-shadow:0 1px 2px rgba(15,23,42,.05),0 6px 18px rgba(15,23,42,.06);border-radius:16px}.tabs.mode button{padding:11px;font-size:15px}
 .mapg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px 10px;align-items:center}.mapg label{font-size:14px;font-weight:600;overflow-wrap:anywhere}.mapg select{border:1px solid var(--line);background:var(--app);border-radius:10px;padding:9px 8px;font-size:15px;width:100%}
 .parsed{background:var(--soft);border-radius:14px;padding:12px;margin:10px 0;font-size:14px}
+
+.hd.bdef{background-color:#05080f!important;background-image:radial-gradient(55% 140% at 12% -10%,rgba(30,110,220,.55),transparent 70%),radial-gradient(45% 120% at 88% 0%,rgba(13,71,161,.6),transparent 72%),radial-gradient(60% 90% at 50% 120%,rgba(21,101,192,.28),transparent 70%),linear-gradient(180deg,#0b1d3a 0%,#071122 55%,#04070d 100%)!important;background-size:cover!important}
+@media (min-width:1024px){
+.app{max-width:none;margin:0;padding-top:56px;padding-bottom:48px;background:var(--bg)}
+.nav{top:0;bottom:auto;left:0;right:0;transform:none;width:100%;max-width:none;height:56px;display:flex;align-items:stretch;justify-content:flex-end;gap:2px;padding:0 max(48px,calc((100vw - 1180px)/2));background:var(--bg);border-top:0;border-bottom:1px solid var(--line);z-index:30}
+.nav::before{content:'';margin-right:auto;align-self:center;width:170px;height:30px;background:no-repeat left center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='30'%3E%3Ctext x='0' y='22' font-family='Inter,Arial' font-size='19' font-weight='700' fill='%23e6e9ee'%3EGasta%3Ctspan fill='%2364a6ff'%3ECASM%3C/tspan%3E%3C/text%3E%3C/svg%3E")}
+:root[data-theme=light] .nav::before{filter:invert(1) hue-rotate(180deg)}
+.nav button{display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:0;font-size:14.4px;font-weight:500;color:var(--mut);background:none}
+.nav button:hover{color:var(--ink)}
+.nav button.on{color:var(--ink);font-weight:600;box-shadow:inset 0 -3px 0 var(--acc);background:none}
+.nav button svg{width:18px;height:18px;flex:none;opacity:.85}
+.nav button.pt svg{width:18px;height:18px;padding:1px;box-shadow:0 0 0 1.5px var(--acc)}
+.hd{border-radius:0 0 32px 32px;padding:30px 48px 76px}
+.hd>*{max-width:1180px;margin-left:auto;margin-right:auto}
+.hd .brand{visibility:hidden}
+.wrap{max-width:1180px;margin:-50px auto 0;padding:0 48px}
+.wrap[data-v=home],.wrap[data-v=parati],.wrap[data-v=cta],.wrap[data-v=pres],.wrap[data-v=rec]{display:block;columns:2 460px;column-gap:20px}
+.wrap[data-v=home]>*,.wrap[data-v=parati]>*,.wrap[data-v=cta]>*,.wrap[data-v=pres]>*,.wrap[data-v=rec]>*{break-inside:avoid;margin:0 0 20px;width:100%}
+.wrap[data-v=tx],.wrap[data-v=acct],.wrap[data-v=cfg]{max-width:980px}
+.cgrid{grid-template-columns:repeat(9,minmax(0,1fr))!important}.cg span{white-space:nowrap;font-size:12px;overflow-wrap:normal}
+.fab{right:48px;bottom:48px}
+.sheet{align-items:center;padding:24px}
+.sheet .in{border-radius:24px;max-width:600px;max-height:88vh;padding:24px}
+.note{max-width:1180px;margin:0 auto;padding:0 48px}
+.hfig{height:340px}
+}
+@media (min-width:1500px){.wrap[data-v=home],.wrap[data-v=parati],.wrap[data-v=cta]{columns:3 380px}}
 </style>
 <style>body{margin:0}img{max-width:100%}:root{padding-top:env(safe-area-inset-top,0px)}</style>
 </head>
@@ -652,7 +679,7 @@ function cfgView(){const c=C(),p=c.perfil;const done=[p.edad,p.sexo,p.ocup.lengt
  <h3 class="sh">Cuentas de acceso</h3><section class="card">${ACCS.map((a,i)=>`<div class="nt"><span style="position:relative;line-height:0">${a.avatar?`<img class="av" style="width:40px;height:40px;object-fit:cover" alt="" referrerpolicy="no-referrer" src="${esc(a.avatar)}">`:`<span class="av" style="width:40px;height:40px">${esc((a.name||a.email||'?')[0].toUpperCase())}</span>`}</span><div><b>${esc(a.name||a.email)}</b><span class="lab">${esc(a.email)} · ${a.prov==='google'?'Google':'Outlook'}</span></div>${a.primary?'<span class="chip">Principal</span>':`<button class="chip" style="border:0;padding:8px 10px;cursor:pointer" data-prim="${i}">Hacer principal</button>`}</div>`).join('')||'<div class="lab">No has entrado con ninguna cuenta.</div>'}
  <div class="two" style="margin-top:10px"><button class="btn ghost" data-login="g">+ Google</button><button class="btn ghost" data-login="ms">+ Outlook</button></div>
  ${ACCS.length?it('id="logout"','person','<span class="badt" style="font-size:15px">Cerrar sesión en todas</span>',''):''}<p class="lab" style="margin:8px 0 0">La cuenta principal es la que sale arriba y la que lee el correo de tu banco.</p></section><h3 class="sh">Ayuda</h3><section class="card"><button class="it" id="reOnb"><span class="ii">${svg('compass')}</span><span class="tt">Ver la bienvenida otra vez</span><span class="ch">›</span></button><details><summary class="it"><span class="ii">${svg('book')}</span><span class="tt">Cómo usar la app</span></summary><ol class="hlp"><li>En Ajustes › Respaldo sube la copia .mmbak de Money Manager (está en tu Drive, carpeta MoneyManager). Trae cuentas, saldos y movimientos.</li><li>Con el botón + registras gastos, ingresos o transferencias.</li><li>Toca una cuenta en Cuentas para ver su diario, mes y año con el saldo de cada movimiento.</li><li>En Presupuesto pones un límite por categoría; Para ti te avisa al acercarte.</li></ol></details><details><summary class="it"><span class="ii">${svg('help')}</span><span class="tt">Preguntas frecuentes</span></summary><div class="hlp"><p><b>¿Dónde se guardan mis datos?</b> Solo en este navegador. No se envían a ningún servidor.</p><p><b>¿Cómo lee mi correo?</b> Con tu permiso de solo lectura, busca únicamente las alertas del banco que elegiste. Al abrir la app o tocar Actualizar trae las nuevas y te las muestra antes de agregarlas.</p><p><b>¿Y si abro la app en otro equipo?</b> Vuelve a subir la copia .mmbak.</p></div></details></section>
- <p class="note">GastaCASM · versión 1.43 · 8 dic 2026 · <a href="privacidad.html">Privacidad</a></p>`;
+ <p class="note">GastaCASM · versión 1.44 · 8 dic 2026 · <a href="privacidad.html">Privacidad</a></p>`;
  const ni=H.indexOf('<p class="note">'),note=H.slice(ni);H=H.slice(0,ni);
  const parts=H.split('<h3 class="sh">'),prof=parts.shift(),SI={'Moneda':['coin','Moneda'],'Ciclo de facturación':['cal','Ciclo'],'Notificaciones':['bell','Notificaciones'],'Apariencia':['pal','Apariencia'],'Cuentas':['cta','Cuentas'],'Categorías y repetición':['tag','Categorías'],'Respaldo':['db','Respaldo'],'Cuentas de acceso':['person','Acceso'],'Ayuda':['help','Ayuda']};
  const secs=[];parts.forEach(x=>{const i=x.indexOf('</h3>'),t=x.slice(0,i),b=x.slice(i+5);if(t==='Inicialización'&&secs.length){secs[secs.length-1].b+='<h3 class="sh">'+x;return}secs.push({t,b})});
@@ -846,7 +873,7 @@ function onbClick(b,ds){if(ds.oo!=null){onbAns[ONB[onbStep].k]=ds.oo;onbDraw();r
 const VIEWS={home:()=>withVis(home),tx:txView,pres:presView,rec:recView,cta:ctaView,acct:acctView,parati:()=>withVis(paraTi),cfg:cfgView};
 const BANNER0='banner.jpg';let BMODE='';try{BMODE=localStorage.getItem('gastacasm_banner')||''}catch(e){}
 let BANNER=BMODE==='none'?'':(BMODE||BANNER0);let hdTap=null;
-function applyBanner(){if(!hd.querySelector('.camb'))hd.insertAdjacentHTML('beforeend',`<button class="camb" id="camBtn" aria-label="Cambiar banner">${svg('camera')}</button>`);hd.classList.toggle('hasb',!!BANNER);hd.style.backgroundImage=BANNER?`linear-gradient(180deg,rgba(8,30,70,.35),rgba(8,30,70,.78)),url("${BANNER}")`:''}
+function applyBanner(){if(!hd.querySelector('.camb'))hd.insertAdjacentHTML('beforeend',`<button class="camb" id="camBtn" aria-label="Cambiar banner">${svg('camera')}</button>`);hd.classList.toggle('hasb',!!BANNER);hd.classList.toggle('bdef',!BMODE);hd.style.backgroundImage=BANNER?`linear-gradient(180deg,rgba(8,30,70,.35),rgba(8,30,70,.78)),url("${BANNER}")`:''}
 function bannerSheet(){sheetIn.innerHTML=`<div class="row" style="margin-bottom:10px"><h2 style="margin:0">Banner</h2><button class="chip" style="border:0" id="cx">Cerrar</button></div><div class="bnp" style="${BANNER?`background-image:url('${BANNER}')`:''}">${BANNER?'':'<span>Sin banner: fondo azul</span>'}</div>
  <label class="it" style="margin-top:8px"><span class="ii">${svg('camera')}</span><span class="tt">Elegir otra foto</span><span class="ch">›</span><input type="file" id="bnFile" accept="image/*" hidden></label>
  ${BMODE?`<button class="it" id="bnOrig"><span class="ii">${svg('auto')}</span><span class="tt">Usar el banner original</span><span class="ch">›</span></button>`:''}
@@ -854,7 +881,7 @@ function bannerSheet(){sheetIn.innerHTML=`<div class="row" style="margin-bottom:
 let camT=0;hdTap=e=>{if(e.target.closest('button,input,label,a,.seg'))return;hd.classList.add('showcam');clearTimeout(camT);camT=setTimeout(()=>hd.classList.remove('showcam'),4000)};
 function setBanner(file){const msg=document.getElementById('bnMsg');const im=new Image();const u=URL.createObjectURL(file);im.onload=()=>{const W=1200,sc=Math.min(1,W/im.width);const c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
  let d=c.toDataURL('image/jpeg',.82);try{localStorage.setItem('gastacasm_banner',d);BMODE=d;BANNER=d;close();render()}catch(e){if(msg)msg.textContent='La imagen es muy grande para guardarla. Prueba con otra.'}};im.onerror=()=>{if(msg)msg.textContent='No pude leer esa imagen.'};im.src=u}
-function render(){VIEWS[view]();if(document.querySelector('[data-cry]'))paintCry();applyBanner();setTimeout(paintIcons);document.getElementById('note').textContent=saveErr||(S.src==='nuevo'?'Se guarda solo en este navegador.':S.imported?'Tus datos de Money Manager. Se guardan solo en este navegador.':'Datos de ejemplo. Se guardan solo en este navegador.');const hv={rec:'parati',acct:'cta'}[view]||view;const NAV=[['home','Inicio','home'],['tx','Trans.','tx'],['parati','Para ti','compass'],['pres','Presupuesto','pres'],['cta','Cuentas','cta'],['cfg','Ajustes','gear']].filter(([k])=>k!=='pres'||C().notif.pres);nav.style.gridTemplateColumns=`repeat(${NAV.length},minmax(0,1fr))`;nav.innerHTML=NAV.map(([k,l,i])=>`<button data-go="${k}" class="${hv===k?'on':''}${k==='parati'?' pt':''}">${svg(i)}${l}</button>`).join('');document.getElementById('fab').hidden=view==='cfg';
+function render(){main.dataset.v=view;document.body.dataset.v=view;VIEWS[view]();if(document.querySelector('[data-cry]'))paintCry();applyBanner();setTimeout(paintIcons);document.getElementById('note').textContent=saveErr||(S.src==='nuevo'?'Se guarda solo en este navegador.':S.imported?'Tus datos de Money Manager. Se guardan solo en este navegador.':'Datos de ejemplo. Se guardan solo en este navegador.');const hv={rec:'parati',acct:'cta'}[view]||view;const NAV=[['home','Inicio','home'],['tx','Trans.','tx'],['parati','Para ti','compass'],['pres','Presupuesto','pres'],['cta','Cuentas','cta'],['cfg','Ajustes','gear']].filter(([k])=>k!=='pres'||C().notif.pres);nav.style.gridTemplateColumns=`repeat(${NAV.length},minmax(0,1fr))`;nav.innerHTML=NAV.map(([k,l,i])=>`<button data-go="${k}" class="${hv===k?'on':''}${k==='parati'?' pt':''}">${svg(i)}${l}</button>`).join('');document.getElementById('fab').hidden=view==='cfg';
  const qi=document.getElementById('q');if(qi)qi.oninput=e=>{q=e.target.value;const pos=e.target.selectionStart;txView();const n=document.getElementById('q');n.focus();n.setSelectionRange(pos,pos)}}
 
 /* sheets */
