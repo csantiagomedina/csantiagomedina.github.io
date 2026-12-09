@@ -1,14 +1,14 @@
-# GastaCASM
+# Mis Chelitos RD
 
 App web de gastos, instalable en el teléfono. Se publica en `https://csantiagomedina.github.io/gastacasm/`.
 
 ## 1. ID de Google (para "Continúa con Google" y leer Gmail)
 
-1. Entra a https://console.cloud.google.com y crea un proyecto: **GastaCASM**.
+1. Entra a https://console.cloud.google.com y crea un proyecto: **Mis Chelitos RD**.
 2. **APIs y servicios › Biblioteca**: busca **Gmail API** y actívala.
 3. **APIs y servicios › Pantalla de consentimiento de OAuth** (Google Auth Platform):
    - Tipo de usuario: **Externo**.
-   - Nombre: GastaCASM. Correo de asistencia: tecnologycasm@gmail.com.
+   - Nombre: Mis Chelitos RD. Correo de asistencia: tecnologycasm@gmail.com.
    - Página principal: `https://csantiagomedina.github.io/gastacasm/`
    - Política de privacidad: `https://csantiagomedina.github.io/gastacasm/privacidad.html`
    - Permisos (scopes): `openid`, `email`, `profile` y `https://www.googleapis.com/auth/gmail.readonly`.
@@ -23,7 +23,7 @@ App web de gastos, instalable en el teléfono. Se publica en `https://csantiagom
 
 1. Entra a https://entra.microsoft.com con tu cuenta Microsoft (o https://portal.azure.com).
 2. **Registros de aplicaciones › Nuevo registro**:
-   - Nombre: GastaCASM.
+   - Nombre: Mis Chelitos RD.
    - Cuentas: **Cuentas de cualquier directorio y cuentas personales de Microsoft**.
    - URI de redirección: plataforma **Aplicación de página única (SPA)**, `https://csantiagomedina.github.io/gastacasm/`
 3. **Permisos de API › Agregar › Microsoft Graph › Delegados**: `User.Read` y `Mail.Read`.
