@@ -408,7 +408,7 @@ function txView(){
  const groups={};list.forEach(t=>{const k=t.fecha.slice(0,7);(groups[k]=groups[k]||[]).push(t)});
  const isCur=d.getFullYear()===now.getFullYear()&&d.getMonth()===now.getMonth();
  main.innerHTML=`<section class="card" style="padding:10px 12px;display:none"><div class="row"><button class="chip" data-mv="-1" style="border:0;cursor:pointer;padding:8px 14px">‹ Anterior</button><b>${MESL[d.getMonth()]} ${d.getFullYear()}</b><button class="chip" data-mv="1" style="border:0;cursor:pointer;padding:8px 14px;${isCur?'visibility:hidden':''}">Siguiente ›</button></div></section>
-  <div class="tabs mode" hidden>${[['list','Transacciones'],['stats','Estadísticas']].map(([k,l])=>`<button data-tm="${k}" class="${txMode===k?'on':''}">${l}</button>`).join('')}</div>
+  
   ${txMode==='stats'?`
   <div class="tabs mode tgi">${[['gasto','Gastos'],['ingreso','Ingresos']].map(([k,l])=>`<button data-ct="${k}" class="${chartTab===k?'on':''}">${l}</button>`).join('')}</div>
   <div class="msel"><button class="ib" data-mv="-1" aria-label="Mes anterior">‹</button><button class="mt" id="mPick"><b>${statP==='ano'?d.getFullYear():MESL[d.getMonth()]+(d.getFullYear()!==now.getFullYear()?' '+d.getFullYear():'')}</b> ▾<small>${chartTab==='gasto'?'Gastos':'Ingresos'} por categoría</small></button><button class="ib" data-mv="1" aria-label="Mes siguiente" style="${isCur?'visibility:hidden':''}">›</button></div>
