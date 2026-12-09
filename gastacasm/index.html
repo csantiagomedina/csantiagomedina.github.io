@@ -367,7 +367,7 @@ function cfgForm(){sheetIn.innerHTML=`<div class="row" style="margin-bottom:6px"
   <section><h2>Respaldo</h2><div class="two"><button class="btn ghost" id="exp">Copiar datos</button><button class="btn ghost" id="reset">Datos de ejemplo</button></div><div class="lab" id="bmsg" style="margin-top:8px"></div></section></div>`;sheetEl.hidden=false;cx.onclick=close}
 function accForm(a){const isNew=a==null;const B=balances();const c=isNew?{g:'Banco',hide:0,adj:0,usd:null}:accCfg(a);const cur0=isNew?0:(c.usd!=null?c.usd:B[a]);
  sheetIn.innerHTML=`<div class="row" style="margin-bottom:12px"><h2 style="margin:0">${isNew?'Nueva cuenta':esc(a)}</h2><button class="chip" style="border:0" id="cx">Cerrar</button></div>
- <form id="af">${isNew?'<div class="f"><label for="an">Nombre</label><input id="an" required></div>':''}
+ <form id="af"><div class="f"><label for="an">Nombre</label><input id="an" required value="${isNew?'':esc(a)}"></div>
  <div class="f"><label for="ag">Grupo</label><select id="ag">${GRPS().map(g=>`<option ${g.n===c.g?'selected':''}>${esc(g.n)}</option>`).join('')}</select></div>
  <div class="f"><label for="as">Saldo actual</label><input id="as" inputmode="decimal" value="${cur0}"></div>
  <label class="lab" style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><input type="checkbox" id="au" ${c.usd!=null?'checked':''}> Cuenta en US$ (saldo manual)</label>
@@ -376,7 +376,9 @@ function accForm(a){const isNew=a==null;const B=balances();const c=isNew?{g:'Ban
  <p class="lab" style="margin:0 0 12px">Pon el saldo que ves en tu banco. La app guarda la diferencia y sigue sumando los movimientos nuevos.</p>
  <button class="btn">Guardar</button></form>`;
  sheetEl.hidden=false;cx.onclick=close;
- af.onsubmit=e=>{e.preventDefault();const name=isNew?an.value.trim():a;if(!name)return;const v=parseFloat(String(as.value).replace(/,/g,''))||0;const base=isNew?0:B[a]-(c.adj||0);
+ af.onsubmit=e=>{e.preventDefault();const name=an.value.trim();if(!name)return;
+  if(!isNew&&name!==a){if(S.acc&&S.acc[name]){an.setCustomValidity('Ya existe una cuenta con ese nombre');an.reportValidity();an.oninput=()=>an.setCustomValidity('');return}
+   S.tx.forEach(t=>{if(t.cuenta===a)t.cuenta=name;if(t.dest===a)t.dest=name});if(S.cardMap)Object.keys(S.cardMap).forEach(k=>{if(S.cardMap[k]===a)S.cardMap[k]=name});if(S.acc){S.acc[name]=S.acc[a];delete S.acc[a]}if(typeof accSel!=='undefined'&&accSel===a)accSel=name}const v=parseFloat(String(as.value).replace(/,/g,''))||0;const base=isNew?0:B[a]-(c.adj||0);
   S.acc=S.acc||{};S.acc[name]={ord:c.ord||0,g:ag.value,hide:ah.checked?1:0,ex:ax.checked?1:0,usd:au.checked?v:null,adj:au.checked?(c.adj||0):Math.round((v-(isNew?0:base))*100)/100};save();refreshCtas();close();render()}}
 
 /* ===== ajustes, ciclo, tema ===== */
