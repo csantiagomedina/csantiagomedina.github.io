@@ -1,6 +1,6 @@
 # Mis Chelitos RD
 
-App web de gastos, instalable en el teléfono. Se publica en `https://csantiagomedina.github.io/gastacasm/`.
+App web de gastos, instalable en el teléfono. Se publica en `https://csantiagomedina.github.io/mischelitosrd/`.
 
 ## 1. ID de Google (para "Continúa con Google" y leer Gmail)
 
@@ -9,8 +9,8 @@ App web de gastos, instalable en el teléfono. Se publica en `https://csantiagom
 3. **APIs y servicios › Pantalla de consentimiento de OAuth** (Google Auth Platform):
    - Tipo de usuario: **Externo**.
    - Nombre: Mis Chelitos RD. Correo de asistencia: tecnologycasm@gmail.com.
-   - Página principal: `https://csantiagomedina.github.io/gastacasm/`
-   - Política de privacidad: `https://csantiagomedina.github.io/gastacasm/privacidad.html`
+   - Página principal: `https://csantiagomedina.github.io/mischelitosrd/`
+   - Política de privacidad: `https://csantiagomedina.github.io/mischelitosrd/privacidad.html`
    - Permisos (scopes): `openid`, `email`, `profile` y `https://www.googleapis.com/auth/gmail.readonly`.
    - **Usuarios de prueba**: agrega tecnologycasm@gmail.com y csantiagocardnet@gmail.com (hasta 100).
    - Deja la app en estado **Prueba**. Así funciona sin la verificación de Google.
@@ -25,7 +25,7 @@ App web de gastos, instalable en el teléfono. Se publica en `https://csantiagom
 2. **Registros de aplicaciones › Nuevo registro**:
    - Nombre: Mis Chelitos RD.
    - Cuentas: **Cuentas de cualquier directorio y cuentas personales de Microsoft**.
-   - URI de redirección: plataforma **Aplicación de página única (SPA)**, `https://csantiagomedina.github.io/gastacasm/`
+   - URI de redirección: plataforma **Aplicación de página única (SPA)**, `https://csantiagomedina.github.io/mischelitosrd/`
 3. **Permisos de API › Agregar › Microsoft Graph › Delegados**: `User.Read` y `Mail.Read`.
 4. Copia el **Id. de aplicación (cliente)**.
 
@@ -42,7 +42,7 @@ window.GASTACASM_CONFIG = {
 
 ## 4. Instalar en el teléfono
 
-Abre `https://csantiagomedina.github.io/gastacasm/` en Chrome › menú ⋮ › **Agregar a la pantalla principal**.
+Abre `https://csantiagomedina.github.io/mischelitosrd/` en Chrome › menú ⋮ › **Agregar a la pantalla principal**.
 
 ## Qué hace y qué no
 
